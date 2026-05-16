@@ -1,0 +1,20 @@
+servers:
+  - server_id: neon
+    name: Neon MCP
+    description: Neon MCP server via official NPX package
+    command: npx
+    args:
+      - "-y"
+      - "@neondatabase/mcp-server-neon"
+      - "start"
+      - ${env:NEON_API_KEY}
+    env:
+      NEON_API_KEY: ${env:NEON_API_KEY}
+    enabled: true
+    owner: external
+    officiality: official
+    transport: stdio
+    timeouts:
+      connect_seconds: 30
+      list_seconds: 60
+      call_seconds: 90

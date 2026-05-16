@@ -1,0 +1,65 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### Get full policy config
+GET {{base}}/api/v1/policy
+Authorization: Bearer {{token}}
+
+### Update default action to deny
+PUT {{base}}/api/v1/policy/default-action
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": "deny"
+}
+
+### Update default action back to allow
+PUT {{base}}/api/v1/policy/default-action
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": "allow"
+}
+
+### List all policy rules
+GET {{base}}/api/v1/policy/rules
+Authorization: Bearer {{token}}
+
+### Create a deny rule
+POST {{base}}/api/v1/policy/rules
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": "deny",
+  "reason": "Block destructive tool for safety",
+  "server_id": "sample-memory",
+  "tool_name": "sample-memory__delete_everything"
+}
+
+### Create an allow rule
+POST {{base}}/api/v1/policy/rules
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action": "allow",
+  "reason": "Explicitly allow read operations",
+  "server_id": "sample-memory"
+}
+
+### Update a rule (replace 1 with actual rule ID)
+PUT {{base}}/api/v1/policy/rules/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "reason": "Updated reason for this rule"
+}
+
+### Delete a rule (replace 2 with actual rule ID)
+DELETE {{base}}/api/v1/policy/rules/2
+Authorization: Bearer {{token}}

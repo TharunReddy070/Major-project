@@ -1,0 +1,7 @@
+default_action: allow
+rules:
+- action: deny
+  reason: Demo policy block for neon__list_projects
+  target:
+    server_id: neon
+    tool_name: neon__list_projects

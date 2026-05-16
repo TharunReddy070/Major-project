@@ -1,0 +1,71 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### List all servers
+GET {{base}}/api/v1/servers
+Authorization: Bearer {{token}}
+
+### Get a specific server
+GET {{base}}/api/v1/servers/sample-memory
+Authorization: Bearer {{token}}
+
+### Create a new server (stdio)
+POST {{base}}/api/v1/servers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "server_id": "test-memory",
+  "name": "Test Memory Server",
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-memory"],
+  "transport": "stdio",
+  "owner": "platform",
+  "description": "A test memory MCP server"
+}
+
+### Create a new server (http)
+POST {{base}}/api/v1/servers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "server_id": "test-http-server",
+  "name": "Test HTTP Server",
+  "transport": "http",
+  "url": "http://localhost:9090/mcp",
+  "owner": "platform",
+  "description": "A test HTTP MCP server"
+}
+
+### Update a server
+PUT {{base}}/api/v1/servers/test-memory
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Memory Server",
+  "description": "Updated description"
+}
+
+### Enable/disable a server
+PUT {{base}}/api/v1/servers/test-memory
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "enabled": false
+}
+
+### Test server connectivity
+POST {{base}}/api/v1/servers/sample-memory/test
+Authorization: Bearer {{token}}
+
+### Delete a server
+DELETE {{base}}/api/v1/servers/test-memory
+Authorization: Bearer {{token}}
+
+### Unauthorized request (should return 401)
+GET {{base}}/api/v1/servers
+Authorization: Bearer wrong-token

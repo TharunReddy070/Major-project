@@ -1,0 +1,7 @@
+default_action: allow
+rules:
+  - action: deny
+    reason: Block SQL execution in gateway policy
+    target:
+      server_id: neon
+      tool_name: neon__run_sql

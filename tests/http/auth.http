@@ -1,0 +1,16 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### Get auth status for all servers
+GET {{base}}/api/v1/auth/status
+Authorization: Bearer {{token}}
+
+### Trigger OAuth discovery (replace with actual MCP server URL)
+POST {{base}}/api/v1/auth/discovery
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "mcp_url": "http://localhost:9090/mcp"
+}

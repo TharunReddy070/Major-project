@@ -1,0 +1,14 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### Health check (no auth required)
+GET {{base}}/healthz
+
+### Gateway health (requires auth)
+GET {{base}}/api/v1/gateway/health
+Authorization: Bearer {{token}}
+
+### List active sessions
+GET {{base}}/api/v1/gateway/sessions
+Authorization: Bearer {{token}}

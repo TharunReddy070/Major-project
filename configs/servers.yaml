@@ -1,0 +1,17 @@
+servers:
+  - server_id: sample-memory
+    name: Sample Memory
+    description: Sample MCP server from npm package
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-memory"
+    env: {}
+    enabled: true
+    owner: platform
+    officiality: official
+    transport: stdio
+    timeouts:
+      connect_seconds: 15
+      list_seconds: 45
+      call_seconds: 60

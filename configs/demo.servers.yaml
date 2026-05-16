@@ -1,0 +1,19 @@
+servers:
+- server_id: demo-memory
+  name: Demo Memory
+  command: npx
+  args:
+  - -y
+  - '@modelcontextprotocol/server-memory'
+  env: {}
+  enabled: true
+  owner: platform
+  officiality: unknown
+  transport: stdio
+  description: Demo MCP server from @modelcontextprotocol/server-memory
+  timeouts:
+    connect_seconds: 15
+    list_seconds: 45
+    call_seconds: 60
+  auth:
+    mode: none

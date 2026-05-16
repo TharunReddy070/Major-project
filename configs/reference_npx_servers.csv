@@ -1,0 +1,4 @@
+name,description,repo_url,package,icon,officiality,officiality_expiry_at,envs,extra_args
+MCP Memory Server,Reference MCP memory server,https://github.com/modelcontextprotocol/servers,npx -y @modelcontextprotocol/server-memory,,official,,,[]
+MCP Sequential Thinking Server,Reference sequential thinking server,https://github.com/modelcontextprotocol/servers,npx -y @modelcontextprotocol/server-sequential-thinking,,official,,,[]
+MCP Everything Server,Reference everything server for broad tool coverage,https://github.com/modelcontextprotocol/servers,npx -y @modelcontextprotocol/server-everything,,official,,,[]

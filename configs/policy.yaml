@@ -1,0 +1,7 @@
+default_action: allow
+rules:
+  - action: deny
+    reason: Block destructive placeholder tools by default
+    target:
+      server_id: sample-memory
+      tool_name: sample-memory__delete_everything

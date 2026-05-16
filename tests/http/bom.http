@@ -1,0 +1,27 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### Get latest BOM snapshot
+GET {{base}}/api/v1/bom/latest
+Authorization: Bearer {{token}}
+
+### Get BOM history
+GET {{base}}/api/v1/bom/history?limit=10&offset=0
+Authorization: Bearer {{token}}
+
+### Get specific BOM snapshot (replace 1 with actual ID)
+GET {{base}}/api/v1/bom/1
+Authorization: Bearer {{token}}
+
+### Trigger BOM generation
+POST {{base}}/api/v1/bom/generate
+Authorization: Bearer {{token}}
+
+### Trigger BOM verification
+POST {{base}}/api/v1/bom/verify
+Authorization: Bearer {{token}}
+
+### Compare two BOM snapshots (replace IDs)
+GET {{base}}/api/v1/bom/diff/1/2
+Authorization: Bearer {{token}}

@@ -1,0 +1,43 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### List audit events (default pagination)
+GET {{base}}/api/v1/audit
+Authorization: Bearer {{token}}
+
+### List audit events with pagination
+GET {{base}}/api/v1/audit?limit=10&offset=0
+Authorization: Bearer {{token}}
+
+### Filter by deny decisions
+GET {{base}}/api/v1/audit?decision=deny
+Authorization: Bearer {{token}}
+
+### Filter by server
+GET {{base}}/api/v1/audit?server_id=sample-memory
+Authorization: Bearer {{token}}
+
+### Filter by tool name
+GET {{base}}/api/v1/audit?tool_name=create_entities
+Authorization: Bearer {{token}}
+
+### Filter by date range
+GET {{base}}/api/v1/audit?date_from=2025-01-01&date_to=2026-12-31
+Authorization: Bearer {{token}}
+
+### Combined filters
+GET {{base}}/api/v1/audit?decision=deny&server_id=sample-memory&limit=5
+Authorization: Bearer {{token}}
+
+### Get single audit event (replace 1 with actual ID)
+GET {{base}}/api/v1/audit/1
+Authorization: Bearer {{token}}
+
+### Export audit as CSV
+GET {{base}}/api/v1/audit/export
+Authorization: Bearer {{token}}
+
+### Export audit as CSV with filters
+GET {{base}}/api/v1/audit/export?decision=deny
+Authorization: Bearer {{token}}

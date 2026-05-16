@@ -1,0 +1,15 @@
+gateway:
+  host: 127.0.0.1
+  port: 8081
+  log_level: INFO
+  bearer_token_env: MCP_PRO_BEARER_TOKEN
+  protocol_version: "2025-11-25"
+  proxy_host: 127.0.0.1
+  proxy_port: 8787
+  proxy_status_timeout_seconds: 20
+  servers_config: configs/servers.neon.yaml
+  policy_config: configs/policy.neon.yaml
+  bom_path: data/bom/neon.current.json
+  data_dir: data
+  db_path: data/mcp_pro.db
+  fail_closed_on_drift: true

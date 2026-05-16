@@ -1,0 +1,61 @@
+### Variables
+@base = http://127.0.0.1:8080
+@token = dev-token
+
+### Get current servers.yaml content
+GET {{base}}/api/v1/config/servers
+Authorization: Bearer {{token}}
+
+### Get current policy.yaml content
+GET {{base}}/api/v1/config/policy
+Authorization: Bearer {{token}}
+
+### Validate valid servers config
+POST {{base}}/api/v1/config/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "config_type": "servers",
+  "content": "servers:\n  - server_id: test-srv\n    name: Test\n    command: npx\n    args: [\"-y\", \"@modelcontextprotocol/server-memory\"]\n    transport: stdio\n    enabled: true\n    owner: platform"
+}
+
+### Validate invalid servers config (missing required field)
+POST {{base}}/api/v1/config/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "config_type": "servers",
+  "content": "servers:\n  - name: Test\n    command: npx"
+}
+
+### Validate valid policy config
+POST {{base}}/api/v1/config/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "config_type": "policy",
+  "content": "default_action: allow\nrules:\n  - action: deny\n    reason: Block dangerous tool\n    target:\n      server_id: test-srv\n      tool_name: test-srv__delete_all"
+}
+
+### Validate invalid policy config
+POST {{base}}/api/v1/config/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "config_type": "policy",
+  "content": "default_action: invalid-action"
+}
+
+### Validate bad YAML
+POST {{base}}/api/v1/config/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "config_type": "servers",
+  "content": "this: is: not: valid: yaml: ["
+}

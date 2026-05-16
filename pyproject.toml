@@ -1,0 +1,68 @@
+[project]
+name = "mcp-pro"
+version = "0.1.0"
+description = "Self-contained MCP BOM generator, runtime governance gateway, and dashboard"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "mcp-pro contributors" }]
+dependencies = [
+  "fastapi>=0.116.0",
+  "httpx>=0.28.0",
+  "mcp>=1.17.0",
+  "mcp-proxy==0.10.0",
+  "pydantic>=2.10.0",
+  "pyyaml>=6.0.2",
+  "typer>=0.16.0",
+  "uvicorn>=0.35.0",
+  "jsonschema>=4.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.0",
+  "pytest-asyncio>=1.1.0",
+  "ruff>=0.12.0",
+  "mypy>=1.17.0",
+  "httpx>=0.28.0",
+]
+
+[project.scripts]
+mcppro = "mcp_pro.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+norecursedirs = [".venv", "data", "dist", "build"]
+markers = [
+  "real: runs live NPX/network-backed integration tests",
+]
+
+[tool.ruff]
+line-length = 100
+
+'target-version' = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008", "SIM117"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_unused_ignores = true
